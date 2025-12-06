@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bemo12 | Müzik Platformu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="container">
+        <!-- SOL TARAF - TANITIM -->
+        <div class="welcome-section">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>bemo<span class="highlight">12</span></h1>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-headphones"></i>
+                    <h3>HD Kalitede Müzik</h3>
+                    <p>128kbps'den 320kbps'ye kadar kalite</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-upload"></i>
+                    <h3>Kolay Yükleme</h3>
+                    <p>Şarkılarınızı kolayca yükleyin</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Topluluk</h3>
+                    <p>Binlerce müzik sever ile bağlan</p>
+                </div>
+            </div>
+            
+            <div class="demo-player">
+                <div class="demo-song">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" alt="Demo">
+                    <div>
+                        <h4>Now Playing</h4>
+                        <p>Bemo12 - Demo Track</p>
+                    </div>
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SAĞ TARAF - FORM -->
+        <div class="auth-section">
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Giriş Yap</button>
+                <button class="tab-btn" data-tab="signup">Kayıt Ol</button>
+            </div>
+            
+            <!-- GİRİŞ FORM -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Kullanıcı adı veya email" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Şifre" required>
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+                
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox" checked>
+                        <span>Beni hatırla</span>
+                    </label>
+                    <a href="#" class="forgot-link">Şifremi unuttum</a>
+                </div>
+                
+                <!-- ROBOT KONTROL -->
+                <div class="robot-check" id="robot-check-login">
+                    <div class="robot-header">
+                        <i class="fas fa-robot"></i>
+                        <span>Güvenlik Doğrulaması</span>
+                    </div>
+                    <p class="robot-text">"Siteye özel emo seni kontrol ediyor"</p>
+                    <button type="button" class="robot-btn" onclick="verifyRobot('login')">
+                        <i class="fas fa-shield-alt"></i>
+                        Robot Olmadığımı Doğrula
+                    </button>
+                    <div class="robot-status"></div>
+                </div>
+                
+                <button type="submit" class="auth-btn" id="login-btn" disabled>
+                    <i class="fas fa-sign-in-alt"></i>
+                    Giriş Yap
+                </button>
+                
+                <div class="divider">
+                    <span>veya</span>
+                </div>
+                
+                <button type="button" class="social-btn google">
+                    <i class="fab fa-google"></i>
+                    Google ile devam et
+                </button>
+                
+                <button type="button" class="social-btn github">
+                    <i class="fab fa-github"></i>
+                    GitHub ile devam et
+                </button>
+            </form>
+            
+            <!-- KAYIT FORM -->
+            <form id="signup-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user-circle"></i>
+                    <input type="text" placeholder="Kullanıcı adı" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="E-posta adresi" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Şifre" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Şifre tekrar" required>
+                </div>
+                
+                <div class="terms">
+                    <label>
+                        <input type="checkbox" required>
+                        <span>
+                            <a href="#">Kullanım koşullarını</a> ve 
+                            <a href="#">Gizlilik politikasını</a> kabul ediyorum
+                        </span>
+                    </label>
+                </div>
+                
+                <!-- ROBOT KONTROL -->
+                <div class="robot-check" id="robot-check-signup">
+                    <div class="robot-header">
+                        <i class="fas fa-robot"></i>
+                        <span>Güvenlik Doğrulaması</span>
+                    </div>
+                    <p class="robot-text">"Siteye özel emo seni kontrol ediyor"</p>
+                    <button type="button" class="robot-btn" onclick="verifyRobot('signup')">
+                        <i class="fas fa-shield-alt"></i>
+                        Robot Olmadığımı Doğrula
+                    </button>
+                    <div class="robot-status"></div>
+                </div>
+                
+                <button type="submit" class="auth-btn" id="signup-btn" disabled>
+                    <i class="fas fa-user-plus"></i>
+                    Hesap Oluştur
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Hesap oluşturarak <a href="#">Kullanım Koşulları</a> ve <a href="#">Gizlilik Politikasını</a> kabul etmiş olursunuz.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MÜZİK ÇALAR (ALT KISIM) -->
+    <div class="mini-player">
+        <div class="mini-song-info">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=50" alt="Song">
+            <div>
+                <h4>Hoş Geldiniz!</h4>
+                <p>bemo12 müzik platformuna giriş yapın</p>
+            </div>
+        </div>
+        
+        <div class="mini-controls">
+            <button><i class="fas fa-step-backward"></i></button>
+            <button><i class="fas fa-play"></i></button>
+            <button><i class="fas fa-step-forward"></i></button>
+        </div>
+        
+        <div class="mini-volume">
+            <i class="fas fa-volume-up"></i>
+            <input type="range" min="0" max="100" value="80">
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

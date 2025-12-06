@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bemo12 | Ana Sayfa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>
+                <i class="fas fa-music"></i>
+                <span>bemo<span class="highlight">12</span></span>
+            </h2>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Ana Sayfa</span>
+            </a>
+            
+            <a href="discover.html" class="nav-item">
+                <i class="fas fa-compass"></i>
+                <span>Keşfet</span>
+            </a>
+            
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </a>
+            
+            <a href="player.html" class="nav-item">
+                <i class="fas fa-play-circle"></i>
+                <span>Çalma Listeleri</span>
+            </a>
+            
+            <a href="upload.html" class="nav-item">
+                <i class="fas fa-upload"></i>
+                <span>Yükle</span>
+            </a>
+            
+            <div class="nav-item" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Çıkış Yap</span>
+            </div>
+        </nav>
+        
+        <div class="sidebar-playlists">
+            <h4>Çalma Listelerin</h4>
+            <div class="playlist-item">
+                <i class="fas fa-heart"></i>
+                <span>Beğenilen Şarkılar</span>
+            </div>
+            <div class="playlist-item">
+                <i class="fas fa-music"></i>
+                <span>En Çok Dinlenenler</span>
+            </div>
+            <div class="playlist-item">
+                <i class="fas fa-plus"></i>
+                <span>Yeni Çalma Listesi</span>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="window.history.back()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn" onclick="window.history.forward()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Sanatçılar, şarkılar veya podcast'ler">
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='profile.html'">
+                    <!-- Avatar buraya gelecek -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONTENT -->
+        <div class="content-section">
+            <div class="welcome-header">
+                <h1>Hoş geldin, <span id="welcome-user">Kullanıcı</span>!</h1>
+                <p>Bugün ne dinlemek istersin?</p>
+            </div>
+            
+            <!-- POPÜLER ŞARKILAR -->
+            <div class="section-header">
+                <h2>Popüler Şarkılar</h2>
+                <a href="discover.html" class="see-all">Tümünü Gör</a>
+            </div>
+            
+            <div class="grid grid-4">
+                <!-- JavaScript ile doldurulacak -->
+            </div>
+            
+            <!-- SON DİNLENENLER -->
+            <div class="section-header mt-20">
+                <h2>Son Dinlediklerin</h2>
+                <a href="#" class="see-all">Tümünü Gör</a>
+            </div>
+            
+            <div class="recently-played">
+                <!-- JavaScript ile doldurulacak -->
+            </div>
+            
+            <!-- ÖNERİLEN ÇALMA LİSTELERİ -->
+            <div class="section-header mt-20">
+                <h2>Senin İçin Seçtiklerimiz</h2>
+                <a href="#" class="see-all">Daha Fazla</a>
+            </div>
+            
+            <div class="grid grid-3">
+                <!-- JavaScript ile doldurulacak -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- MAIN PLAYER -->
+    <div class="main-player">
+        <div class="player-song">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=60" alt="Song Cover">
+            <div class="player-info">
+                <h4>Şarkı Başlığı</h4>
+                <p>Sanatçı</p>
+            </div>
+        </div>
+        
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="control-btn prev-btn">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play-pause-btn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn next-btn">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            
+            <div class="progress-bar">
+                <span class="time">0:00</span>
+                <div class="progress">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="time">3:45</span>
+            </div>
+        </div>
+        
+        <div class="player-extras">
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" min="0" max="100" value="80">
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
